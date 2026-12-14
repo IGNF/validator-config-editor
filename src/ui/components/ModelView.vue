@@ -12,6 +12,7 @@ import { pointer } from '@core/pointer'
 import { modelOf } from '../files'
 import { compareHref, href, route } from '../router'
 import { useProject } from '../stores/project'
+import DefaultOptionsEditor from './DefaultOptionsEditor.vue'
 import CodeListDialog from './CodeListDialog.vue'
 import EquivalentsDialog from './EquivalentsDialog.vue'
 import FileFrame from './FileFrame.vue'
@@ -176,6 +177,8 @@ function newCode() {
             data-testid="metadata-specification" @update:model-value="(v: string) => setProp('/constraints/metadataSpecification', v)" />
         </div>
         <RegexTester :regex="doc.constraints?.folderName" :model="name" label="Tester un nom de dossier" />
+        <h3 class="form-heading">Options de validation par défaut</h3>
+        <DefaultOptionsEditor :doc="doc" :path="path!" />
       </section>
 
       <template v-if="modelTab === 'files'">

@@ -11,13 +11,30 @@
     "description": { "type": "string" },
     "files": { "type": "array", "items": { "$ref": "#/definitions/FileModel" } },
     "codes": { "type": "array", "items": { "$ref": "#/definitions/StaticTable" } },
-    "constraints": { "$ref": "#/definitions/DocumentConstraints" }
+    "constraints": { "$ref": "#/definitions/DocumentConstraints" },
+    "defaultOptions": { "$ref": "#/definitions/DefaultOptions" }
   },
   "definitions": {
     "Id": {
       "type": "string",
       "pattern": "^[0-9A-Za-z]{32}$",
       "title": "Identifiant (32 caractères alphanumériques), propre au GpU et facultatif pour le validator"
+    },
+    "DefaultOptions": {
+      "type": "object",
+      "title": "Valeurs par défaut des options de validation (validator >= 4.7.5), écrites comme en ligne de commande",
+      "properties": {
+        "complexity-tolerance": { "type": "string", "pattern": "^\\[\\s*\\[-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,10}\\]\\s*,\\s*\\[-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,10}\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,10}\\]\\s*\\]$", "title": "Seuils de complexité : [[sommets, parties, anneaux, densité, sommets de contrôle de la densité], [...]] (avertissement, erreur)" },
+        "min-size-tolerance": { "type": "string", "pattern": "^\\[\\s*\\[-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\]\\s*,\\s*\\[-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\s*,\\s*-?[0-9]{1,15}(\\.[0-9]{1,15})?\\]\\s*\\]$", "title": "Seuils de taille minimale : [[périmètre, longueur, aire], [...]] (avertissement, erreur)" },
+        "encoding": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$", "title": "Encodage des données (ex. UTF-8, LATIN1), remplacé par celui de la fiche de métadonnées si elle en déclare un" },
+        "string-all": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]*$", "title": "Correction des chaînes de caractères pour un jeu de caractères (ex. LATIN1), comme --string-all" },
+        "dgpr-tolerance": { "type": "string", "pattern": "^[0-9]{1,4}(\\.[0-9]{1,10})?$", "title": "Plugin DGPR : tolérance, dans l'unité du système de coordonnées des données (0 à 1000)" },
+        "dgpr-simplify": { "type": "string", "pattern": "^[0-9]{1,4}(\\.[0-9]{1,10})?$", "title": "Plugin DGPR : distance de simplification des géométries, dans l'unité du système de coordonnées des données (0 à 1000)" },
+        "dgpr-skip-inclusion": { "enum": ["true", "false"], "title": "Plugin DGPR : ne pas exécuter le contrôle d'inclusion entre scénarios" },
+        "dgpr-skip-graph-topology": { "enum": ["true", "false"], "title": "Plugin DGPR : ne pas exécuter le contrôle de topologie des ISO_HT et ISO_DEB" },
+        "plugins": { "type": "string", "pattern": "^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$", "not": { "pattern": "(^|,)[Nn][Oo][Nn][Ee](,|$)" }, "title": "Plugins appliqués par défaut, séparés par des virgules (ex. CNIG) ; NONE est réservé à la ligne de commande" }
+      },
+      "additionalProperties": { "type": "string" }
     },
     "DocumentConstraints": {
       "type": "object",

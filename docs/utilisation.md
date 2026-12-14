@@ -145,6 +145,39 @@ Adapter `branches` (par exemple `json-source`) et le dossier `config`. Le site e
 `https://<organisation>.github.io/<dépôt>/`. Pour un dépôt interne, GitHub Pages limite l'accès
 aux membres de l'organisation, selon les réglages de celle-ci.
 
+## Options par défaut d'un modèle (`defaultOptions`)
+
+Un `files.json` peut déclarer les valeurs par défaut des options de validation, écrites comme en ligne
+de commande (validator ≥ 4.7.5, qui les applique quand l'option n'est pas donnée) :
+
+```json
+{
+  "name": "cnig_PPR_v1.0_geopackage",
+  "defaultOptions": {
+    "complexity-tolerance": "[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]",
+    "min-size-tolerance": "[[-1, -1, -1], [1, 1, 25]]"
+  },
+  "files": []
+}
+```
+
+`vce check` en contrôle le format (le même que celui de l'API de validation) :
+
+| Option | Valeur |
+|---|---|
+| `complexity-tolerance` | `[[a, b, c, d, e], [a, b, c, d, e]]` : avertissement puis erreur ; sommets, parties, anneaux et sommets de contrôle de la densité entiers, densité décimale ; `-1` désactive un maximum |
+| `min-size-tolerance` | `[[a, b, c], [a, b, c]]` : avertissement puis erreur ; périmètre et longueur en mètres, aire en m² ; `-1` désactive un seuil |
+| `plugins` | noms séparés par des virgules, sans espace (`CNIG`, `DGPR`, `PCRS`, ex. `CNIG,DGPR`) ; `NONE` est refusé (réservé à la ligne de commande). Lue par une version du validator qui prend en charge cette option |
+| `encoding`, `string-all` | nom de jeu de caractères (`UTF-8`, `LATIN1`…) ; `string-all` active la correction des chaînes pour ce jeu |
+| `dgpr-tolerance`, `dgpr-simplify` | nombre de 0 à 9999 (unité du système de coordonnées des données) |
+| `dgpr-skip-inclusion`, `dgpr-skip-graph-topology` | `"true"` ou `"false"` |
+
+Ces options se modifient dans l'onglet « Modèle » de l'éditeur, section « Options de validation par
+défaut ».
+
+Une option inconnue est acceptée : le validateur l'ignore. Un validateur plus ancien ignore toute la
+propriété.
+
 ## `vce compare`
 
 ```

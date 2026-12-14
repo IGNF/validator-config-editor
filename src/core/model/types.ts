@@ -37,6 +37,8 @@ export interface DocumentModel {
   files: FileModel[]
   codes?: StaticTable[]
   constraints?: DocumentConstraints
+  /** Valeurs par défaut des options de validation, écrites comme en ligne de commande (validator >= 4.7.5). */
+  defaultOptions?: Record<string, string>
 }
 
 export interface ColumnConstraints {

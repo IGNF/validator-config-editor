@@ -65,6 +65,18 @@ describe('JSON Schema', () => {
     expect(validateTable({ ...table, columns: [{ ...column, constraints: { enum: ['10', '20'], enumSeparator: '-' } }] })).toBe(true)
   })
 
+  it.each([
+    [{ 'min-size-tolerance': '[[-1, -1, -1], [1, 1, 25]]' }],
+    [{ 'min-size-tolerance': '[[-1, 5, 100], [-1, 1, 25.5]]' }],
+    [{ 'complexity-tolerance': '[[-1, 500, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]' }],
+    [{ 'complexity-tolerance': '[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]', 'min-size-tolerance': '[[-1, -1, -1], [1, 1, 25]]' }],
+    // option inconnue : ignorée par le validator
+    [{ 'future-option': 'x' }],
+    [{}],
+  ])('acceptent defaultOptions (validator >= 4.7.5) : %j', (defaultOptions) => {
+    expect(validateDocument({ ...document, defaultOptions })).toBe(true)
+  })
+
   it('acceptent les propriétés inconnues (principe II)', () => {
     expect(validateDocument({ ...document, extension: 1 })).toBe(true)
     expect(validateTable({ ...table, columns: [{ ...column, extension: true }] })).toBe(true)
@@ -82,6 +94,15 @@ describe('JSON Schema', () => {
     ['type de fichier inconnu', validateDocument, { ...document, files: [{ ...file, type: 'zip' }] }, '/files/0/type'],
     ['id mal formé', validateDocument, { ...document, id: 'abc' }, '/id'],
     ['code sans data', validateDocument, { ...document, codes: [{ id, name: 'Liste' }] }, '/codes/0'],
+    ['seuils de taille : valeur non numérique', validateDocument, { ...document, defaultOptions: { 'min-size-tolerance': '[[NaN, -1, -1], [1, 1, 25]]' } }, '/defaultOptions/min-size-tolerance'],
+    ['seuils de taille : valeur manquante', validateDocument, { ...document, defaultOptions: { 'min-size-tolerance': '[[-1, -1], [1, 1, 25]]' } }, '/defaultOptions/min-size-tolerance'],
+    ['seuils de taille : une seule valeur', validateDocument, { ...document, defaultOptions: { 'min-size-tolerance': '25' } }, '/defaultOptions/min-size-tolerance'],
+    ['seuils de taille : exposant', validateDocument, { ...document, defaultOptions: { 'min-size-tolerance': '[[-1, -1, -1], [1, 1, 1e3]]' } }, '/defaultOptions/min-size-tolerance'],
+    ['seuils de complexité : comptage décimal', validateDocument, { ...document, defaultOptions: { 'complexity-tolerance': '[[-1, 500.5, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]' } }, '/defaultOptions/complexity-tolerance'],
+    ['seuils de complexité : valeur manquante', validateDocument, { ...document, defaultOptions: { 'complexity-tolerance': '[[-1, 500, 500, 0.1], [200000, 1000, 1000, 10, 50000]]' } }, '/defaultOptions/complexity-tolerance'],
+    ['seuils non textuels', validateDocument, { ...document, defaultOptions: { 'min-size-tolerance': [[-1, -1, -1], [1, 1, 25]] } }, '/defaultOptions/min-size-tolerance'],
+    ['defaultOptions non objet', validateDocument, { ...document, defaultOptions: 'x' }, '/defaultOptions'],
+    ['option inconnue non textuelle', validateDocument, { ...document, defaultOptions: { 'future-option': 1 } }, '/defaultOptions/future-option'],
     ['fichier sans chemin', validateDocument, { ...document, files: [{ name: 'F', type: 'pdf' }] }, '/files/0'],
   ] as const)('refusent : %s', (_label, validate, data, instancePath) => {
     expect(validate(data)).toBe(false)

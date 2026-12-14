@@ -7,6 +7,12 @@ et le versionnement sur [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Édition des options par défaut d'un modèle (onglet « Modèle », « Options de validation par défaut ») : seuils de complexité et de taille minimale en grille (activation avec les valeurs du standard PPR, `-1` désactive un seuil), plugins par défaut (CNIG, DGPR, PCRS). Les autres options de `defaultOptions` sont conservées ; la propriété disparaît quand plus rien n'est déclaré.
+- Options `encoding`, `string-all`, `dgpr-tolerance`, `dgpr-simplify`, `dgpr-skip-inclusion` et `dgpr-skip-graph-topology` de `defaultOptions` : validées par `vce check` (nombres de 0 à 9999, booléens `"true"`/`"false"`) et modifiables dans l'éditeur.
+- Option `plugins` de `defaultOptions` validée par `vce check` (noms séparés par des virgules, `NONE` refusé : réservé à la ligne de commande). Prévue pour une version du validator qui la lit ; un jar plus ancien l'ignore.
+
 ### Changed
 
 - Colonnes d'une table : type seul (`Url`, et non plus `Url · fichier ou lien`), dans l'en-tête comme dans le choix du type ; crayon au lieu du chevron pour ouvrir le formulaire. Onglet « Listes de codes » : colonne « Fichier » retirée, le nom de la liste mène au CSV.
@@ -27,6 +33,7 @@ et le versionnement sur [Semantic Versioning](http://semver.org/).
 
 ### Added
 
+- Propriété `defaultOptions` d'un modèle (validator ≥ 4.7.5) : valeurs par défaut des options de validation, écrites comme en ligne de commande. `vce check` valide `complexity-tolerance` (5 valeurs par niveau, comptages entiers) et `min-size-tolerance` (3 valeurs par niveau) avec les formats de l'API de validation ; une option inconnue est acceptée (le validateur l'ignore).
 - Contrainte de colonne `enumSeparator` (validator ≥ 4.7.2 : plusieurs valeurs de `enum` dans un même attribut, ex. `10-20` avec `-`, sans espace toléré) : validée par le schéma `table.json` (texte non vide), modifiable dans le formulaire d'une colonne à liste de valeurs, affichée dans le résumé des contraintes (« valeurs séparées par « - » : … »), comparée entre versions de standard et recopiable vers les colonnes semblables.
 - Messages des conditions SQL d'une table (`message` de chaque condition) : affichés avec la condition, modifiables, conservés à l'enregistrement et validés par le schéma `table.json`.
 - Édition du dictionnaire des variables (`variables.json`), depuis l'accueil de la configuration : renommer une variable (ses alias suivent), modifier sa regex, ajouter ou retirer des variables, ajouter, modifier ou retirer des alias par famille, description. Noms contrôlés (majuscules, chiffres, `_`, unicité) ; regex en double et conventions `_OPT` signalées comme avant. Les regex des modèles ne changent pas, seul leur affichage suit le dictionnaire.
