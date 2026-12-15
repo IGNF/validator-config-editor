@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 
-// Feature 005, US2 : créer une liste de codes vide (éditeur en ligne).
+// Créer une liste de codes vide (éditeur en ligne).
 const ROOT = join(import.meta.dirname, '../../..')
 const MEC = 'GPU_MEC_2025'
 let tmp: string

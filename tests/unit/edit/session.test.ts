@@ -92,7 +92,7 @@ describe('allIds', () => {
   })
 })
 
-describe('modifications de textes et créations (004)', () => {
+describe('modifications de textes et créations', () => {
   const ETAT = 'cnig_PLU_2017/codes/ListeEtatPLU.csv'
   const NEW = 'cnig_PLU_2017/codes/ListeNouvelle.csv'
 

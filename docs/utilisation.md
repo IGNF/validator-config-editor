@@ -60,7 +60,7 @@ Valide tous les modèles du dossier :
   par convention), fichiers des listes de codes, clés étrangères, `reference`, unicité des `id`, fichiers non référencés.
 
 Chaque problème est affiché sous la forme `<fichier>:<pointeur JSON> <CODE> <message>` (voir la
-[liste des codes](../specs/001-validation-globale/contracts/problem-codes.md)). `--format json`
+[liste des codes](codes-problemes.md)). `--format json`
 produit un document JSON exploitable par un autre outil.
 
 | Code de sortie | Cas |
@@ -79,6 +79,19 @@ vce site <dossier> <sortie> [--title <titre>] [--force]
 GitHub Pages ou sur n'importe quel serveur statique. Il contient l'interface de l'éditeur (celle de
 la version installée) et un instantané de la configuration (`api/snapshot.json`). Il fonctionne
 depuis un sous-chemin, sans aucune ressource distante.
+
+Il contient aussi la liste des modèles, `api/models.json`, pour les applications qui proposent les
+modèles d'un dépôt publié (GitHub Pages ne liste pas les dossiers) :
+
+```json
+{ "version": "0.3.4", "models": [
+  { "dir": "cnig_PPR_v1.0_geopackage", "name": "cnig_PPR_v1.0 GeoPackage",
+    "title": "Geostandard Risques PPR v1.0 Format GeoPackage", "description": "…" }
+] }
+```
+
+`dir` est le dossier du modèle, qui peut différer de son nom ; `title` et `description` sont absents
+s'ils ne sont pas renseignés. Un modèle sans `files.json` lisible ou sans nom n'y figure pas.
 
 Sur le site, on navigue, on consulte les problèmes, on compare des standards (« Comparer ») et les
 éléments équivalents (onglet « Comparer »), et on télécharge des fichiers ; aucun champ n'est
@@ -126,6 +139,8 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx vce site config _site --title "${{ github.event.repository.name }} (${{ github.ref_name }})"
+      # modèles bruts pour la validation : <pages>/config/<dir>/files.json
+      - run: cp -r config _site/config
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -141,7 +156,9 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-Adapter `branches` (par exemple `json-source`) et le dossier `config`. Le site est publié à
+Adapter `branches` (par exemple `json-source`) et le dossier `config`. La copie de `config` publie
+les modèles eux-mêmes, que le validateur lit par leur URL (`<pages>/config/<dir>/files.json`, `dir`
+étant donné par `api/models.json`). Le site est publié à
 `https://<organisation>.github.io/<dépôt>/`. Pour un dépôt interne, GitHub Pages limite l'accès
 aux membres de l'organisation, selon les réglages de celle-ci.
 
@@ -187,8 +204,8 @@ vce compare <référence> <modèle> [--format text|json]
 Compare deux dossiers de modèle, par exemple `config/cnig_PLU_2022` et `config/cnig_PLU_2024`,
 comme le bouton « Comparer » de l'éditeur : dossier, fichiers attendus, tables, colonnes, listes de
 codes et leur contenu. Le texte liste les éléments ajoutés (`+`), retirés (`-`) et modifiés (`~`),
-puis le total ; `--format json` suit le contrat
-[compare.md](../specs/011-comparaison-standards/contracts/compare.md). Code de sortie 0, ou 2 en
+puis le total ; `--format json` suit le format décrit dans
+[compare.md](compare.md). Code de sortie 0, ou 2 en
 cas d'usage incorrect (dossier inexistant ou sans `files.json`). Utile pour relire une PR d'un dépôt
 de configuration.
 

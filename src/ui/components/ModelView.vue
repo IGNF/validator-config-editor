@@ -75,7 +75,7 @@ const rowsOf = (data: string) => {
   const p = resolvePath(name.value, data)
   return p === undefined ? undefined : loaded.value?.csvs.get(p)?.csv?.rows.length
 }
-// Tables qu'aucun fichier attendu ne désigne (012, R2) : celles de WARN-UNREFERENCED-FILE.
+// Tables qu'aucun fichier attendu ne désigne : celles de WARN-UNREFERENCED-FILE.
 const unreferencedTables = computed(() =>
   (store.result?.problems ?? []).filter((p) => p.code === 'WARN-UNREFERENCED-FILE' && p.model === name.value && p.file.startsWith(`${name.value}/types/`)).map((p) => p.file))
 

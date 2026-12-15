@@ -5,7 +5,7 @@ import { checkNewName, codeLists, copyCodeList, defaultCopyName, type CodeListRe
 import { go } from '../router'
 import { useProject } from '../stores/project'
 
-// Copie d'une liste de codes de la configuration dans le modèle courant (feature 005, US1).
+// Copie d'une liste de codes de la configuration dans le modèle courant.
 const props = defineProps<{ model: string }>()
 const store = useProject()
 const open = ref(false)

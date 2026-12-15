@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 010, US2 : règles de l'import GpU sur une configuration avec variables.json.
+// Règles de l'import GpU sur une configuration avec variables.json.
 const ROOT = join(import.meta.dirname, '../..')
 const ZONE_URBA = 'cnig_PLU_2017/types/ZONE_URBA.json'
 const MEC = 'GPU_MEC_2025/types/MEC.json'

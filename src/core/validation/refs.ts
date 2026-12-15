@@ -64,7 +64,7 @@ class Checker {
     })
     doc.codes?.forEach((code, i) => {
       if (isUrl(code.data)) return
-      // Nom de la liste égal au nom de son fichier (012, R5).
+      // Nom de la liste égal au nom de son fichier.
       if (code.name !== listNameOf(code.data)) this.out.push(problem('WARN-CODE-NAME-FILE', name, file, pointer('codes', i, 'name'), { name: code.name, expected: listNameOf(code.data) }))
       const path = resolvePath(name, code.data)
       if (path && this.files.has(path)) referenced.add(path)

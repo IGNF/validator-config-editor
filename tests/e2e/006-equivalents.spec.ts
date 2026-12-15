@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 006, US1 : modification en série des colonnes équivalentes. cnig_SUP_A1_2016 est copié
+// Modification en série des colonnes équivalentes. cnig_SUP_A1_2016 est copié
 // en cnig_SUP_A2_2016 et cnig_SUP_A3_2016 (préfixes de table A2_, A3_).
 let server: TempServer
 const A1 = 'cnig_SUP_A1_2016'
@@ -76,7 +76,7 @@ test('accessibilité de la fenêtre', async ({ page }) => {
   expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')} ${n.failureSummary}`))).toEqual([])
 })
 
-// US3 : tableau de comparaison des équivalents.
+// Tableau de comparaison des équivalents.
 test('comparer : valeur divergente marquée, modèle absent, accessibilité', async ({ page }) => {
   const a2 = join(server.dir, GEST('cnig_SUP_A2_2016'))
   const table = JSON.parse(readFileSync(a2, 'utf8'))
@@ -100,7 +100,7 @@ test('comparer : valeur divergente marquée, modèle absent, accessibilité', as
   expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')} ${n.failureSummary}`))).toEqual([])
 })
 
-// US2 : fichiers attendus en série.
+// Fichiers attendus en série.
 test('REGLEMENT passé en « Obligatoire » et appliqué en série', async ({ page }) => {
   const mandatory = (m: string) => JSON.parse(readFileSync(join(server.dir, `${m}/files.json`), 'utf8')).files.find((f: { name: string }) => f.name === 'REGLEMENT').mandatory
   await page.goto(`${server.url}#/${A1}/files.json`)

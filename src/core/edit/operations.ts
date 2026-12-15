@@ -1,4 +1,4 @@
-// Opérations d'édition métier (plan 002, R3) : fonctions pures sur la donnée JSON d'un fichier.
+// Opérations d'édition métier : fonctions pures sur la donnée JSON d'un fichier.
 // Elles s'appuient sur l'édition par pointeur, qui conserve l'ordre des clés et les propriétés
 // inconnues.
 import { pointer } from '../pointer'

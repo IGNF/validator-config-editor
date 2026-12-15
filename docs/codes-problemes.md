@@ -1,4 +1,4 @@
-# Contrat : codes de problème
+# Codes de problème
 
 Un problème a la forme suivante :
 
@@ -24,9 +24,9 @@ code est un changement de version mineure.
 | `ERR-CSV-SYNTAX` | erreur | guillemet non fermé | `CSV invalide ligne 8 : guillemet non fermé` |
 | `ERR-CSV-HEADER` | erreur | en-tête vide ou nom de colonne vide ou dupliqué | `En-tête CSV invalide : colonne « TYPEZONE » dupliquée` |
 | `ERR-CSV-ROW-LENGTH` | erreur | ligne dont le nombre de colonnes diffère de l'en-tête | `Ligne 14 : 3 valeurs pour 5 colonnes` |
-| `ERR-VARIABLES-FORMAT` | erreur | `variables.json` (racine) illisible, ou sans objet `variables` nom → regex non vide (feature 010) | `variables.json illisible ou mal formé : les regex sont affichées sans variable` |
-| `ERR-VARIABLES-DUPLICATE` | erreur | deux variables de `variables.json` ont la même regex (feature 010) | `La variable SIREN a la même regex que IDGEST` |
-| `WARN-VARIABLES-OPT` | avertissement | variable de `variables.json` dont le suffixe `_OPT` ne correspond pas à une regex `(…)?`, ou dont le préfixe `_` ne correspond pas à une regex qui commence par `_`, ou l'inverse (feature 010) | `La variable GEN a une regex facultative (…)? sans le suffixe _OPT` |
+| `ERR-VARIABLES-FORMAT` | erreur | `variables.json` (racine) illisible, ou sans objet `variables` nom → regex non vide | `variables.json illisible ou mal formé : les regex sont affichées sans variable` |
+| `ERR-VARIABLES-DUPLICATE` | erreur | deux variables de `variables.json` ont la même regex | `La variable SIREN a la même regex que IDGEST` |
+| `WARN-VARIABLES-OPT` | avertissement | variable de `variables.json` dont le suffixe `_OPT` ne correspond pas à une regex `(…)?`, ou dont le préfixe `_` ne correspond pas à une regex qui commence par `_`, ou l'inverse | `La variable GEN a une regex facultative (…)? sans le suffixe _OPT` |
 | `WARN-MODEL-NO-DOCUMENT` | avertissement | dossier sans `files.json` | `Dossier sans files.json` |
 
 ## Schémas
@@ -47,9 +47,9 @@ code est un changement de version mineure.
 | `ERR-FK-TARGET-LIST` | erreur | cible ni déclarée dans `codes[]` du modèle, ni nom d'une table du modèle (le validator ignore `parent`) | `Clé étrangère : liste « ListeTypezonePLU » non déclarée dans files.json` |
 | `ERR-FK-TARGET-COLUMN` | erreur | colonne cible absente de l'en-tête du CSV de la liste (ou des colonnes de la table cible) | `Clé étrangère : colonne « TYPEZONE » absente de ListeTypezonePLU.csv` |
 | `ERR-REFERENCE-TARGET` | erreur | `constraints.reference` `TABLE.COLONNE` non résolue dans le modèle | `Référence « SERVITUDE.IDSUP » : table ou colonne introuvable` |
-| `ERR-ID-DUPLICATE` | erreur | même `id` porté par deux objets du modèle ; sur une configuration GpU, aussi deux objets de même type dans deux modèles, ou deux colonnes de deux tables (feature 010) | `Identifiant 7833f9f8… déjà utilisé par types/ZONE_URBA.json#/` |
-| `ERR-GPU-ID-MISSING` | erreur | configuration GpU (`variables.json`) : modèle, fichier, liste, table ou colonne sans `id` (feature 010) | `Colonne sans identifiant (obligatoire pour l'import dans le GpU)` |
-| `WARN-CODE-NAME-FILE` | avertissement | déclaration de liste dont `name` diffère du nom de son fichier CSV sans `.csv` (feature 012) ; correction : renommer la liste, clés étrangères comprises | `La liste « Etat » ne porte pas le nom de son fichier (« ListeEtatPLU »)` |
+| `ERR-ID-DUPLICATE` | erreur | même `id` porté par deux objets du modèle ; sur une configuration GpU, aussi deux objets de même type dans deux modèles, ou deux colonnes de deux tables | `Identifiant 7833f9f8… déjà utilisé par types/ZONE_URBA.json#/` |
+| `ERR-GPU-ID-MISSING` | erreur | configuration GpU (`variables.json`) : modèle, fichier, liste, table ou colonne sans `id` | `Colonne sans identifiant (obligatoire pour l'import dans le GpU)` |
+| `WARN-CODE-NAME-FILE` | avertissement | déclaration de liste dont `name` diffère du nom de son fichier CSV sans `.csv` ; correction : renommer la liste, clés étrangères comprises | `La liste « Etat » ne porte pas le nom de son fichier (« ListeEtatPLU »)` |
 | `WARN-UNREFERENCED-FILE` | avertissement | fichier `types/**.json` ou `codes/**.csv` qui n'est le modèle de table d'aucun fichier ni le `data` d'aucun code | `Fichier non référencé par files.json` |
 
 ## Tri

@@ -1,4 +1,4 @@
-// Session d'édition (plan 002 R2, R5 ; plan 004 R2) : configuration chargée, modifications
+// Session d'édition : configuration chargée, modifications
 // (données JSON, textes CSV, fichiers créés), historique et résultat de validation. Toutes les
 // fonctions sont pures.
 import { loadProject, readCsv, type LoadResult } from '../load/project'
@@ -144,7 +144,7 @@ export function applyChanges(session: Session, requested: readonly FileChange[],
 
 /**
  * Applique des modifications successives, chacune calculée sur l'état laissé par la précédente,
- * en un seul pas d'historique et une seule validation (correction groupée, 004 US2).
+ * en un seul pas d'historique et une seule validation (correction groupée).
  * Renvoie undefined si l'une d'elles n'est pas applicable.
  */
 export function applyInOneStep(session: Session, producers: readonly ((s: Session) => FileChange[] | undefined)[], now = Date.now()): Session | undefined {

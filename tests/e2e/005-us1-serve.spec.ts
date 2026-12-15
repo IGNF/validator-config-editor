@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 005, US1 : une liste copiée est créée sur disque à l'enregistrement (vce serve).
+// Une liste copiée est créée sur disque à l'enregistrement (vce serve).
 let server: TempServer
 const PLU = 'cnig_PLU_2017'
 const MEC = 'GPU_MEC_2025'

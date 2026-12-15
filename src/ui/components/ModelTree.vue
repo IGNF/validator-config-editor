@@ -35,7 +35,7 @@ watch(
   (file) => {
     const model = file && modelOf(file)
     if (model) opened.value = [...new Set([...opened.value, familyKey(modelFamily(model))])]
-    // Modèle affiché rendu visible dans l'arbre (012, R1), après ouverture de sa famille.
+    // Modèle affiché rendu visible dans l'arbre, après ouverture de sa famille.
     nextTick(() => setTimeout(() => document.querySelector('[data-testid="models-panel"] .v-list-item--active')?.scrollIntoView({ block: 'nearest' }), 300))
   },
   { immediate: true },

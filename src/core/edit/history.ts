@@ -1,4 +1,4 @@
-// Annuler / rétablir par pas (plan 002 R5, 004 R2). Un pas regroupe les modifications d'un ou
+// Annuler / rétablir par pas. Un pas regroupe les modifications d'un ou
 // plusieurs fichiers (correction groupée, liste copiée et déclarée). Les données sont
 // immuables : aucune copie n'est nécessaire.
 

@@ -9,7 +9,7 @@ import { useProject } from '../stores/project'
 import Breadcrumbs from './Breadcrumbs.vue'
 import RegexText from './RegexText.vue'
 
-// Comparaison de deux modèles (feature 011, plan R7) : `model` comparé à `reference`, en lecture seule.
+// Comparaison de deux modèles : `model` comparé à `reference`, en lecture seule.
 const props = defineProps<{ model: string; reference: string }>()
 const store = useProject()
 
@@ -22,7 +22,7 @@ const choose = (model: string, reference: string) => {
   location.hash = compareHref(model, reference)
 }
 
-// Champs dont la valeur est une regex : affichée avec ses variables (010).
+// Champs dont la valeur est une regex : affichée avec ses variables.
 const REGEX = new Set(['path', 'pattern', 'folderName'])
 const LABELS: Record<string, string> = {
   folderName: 'nom du dossier', metadataSpecification: 'spécification des métadonnées', type: 'type', mandatory: 'présence',

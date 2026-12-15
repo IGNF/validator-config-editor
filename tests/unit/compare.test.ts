@@ -169,7 +169,7 @@ const CODES = `${TO}/codes`
 const csvEdit = (f: Map<string, string>, name: string, edit: (lines: string[]) => string[]) =>
   f.set(`${CODES}/${name}.csv`, edit(f.get(`${CODES}/${name}.csv`)!.trimEnd().split('\n')).join('\n') + '\n')
 
-describe('contenu des listes de codes (US2)', () => {
+describe('contenu des listes de codes', () => {
   it('lignes rapprochées par les colonnes de la clé étrangère : seul LIBELLE change → ligne modifiée', async () => {
     const c = await compare((f) => csvEdit(f, 'PrescriptionUrbaType', (lines) => {
       // Ligne 01,00 retirée, libellé de 01,01 modifié, ligne 98,98 ajoutée.
@@ -225,7 +225,7 @@ describe('contenu des listes de codes (US2)', () => {
   })
 })
 
-// SC-001 : nombres du tableau du contexte de la spec (json-source, commit 976b9fce).
+// Nombres relevés sur validator-config-gpu (json-source, commit 976b9fce).
 describe.skipIf(!process.env.VCE_CONFIG_DIR)('configuration complète (VCE_CONFIG_DIR)', () => {
   const counts = (s: { added: unknown[]; removed: unknown[]; changed?: unknown[] }) => [s.added.length, s.removed.length, ...(s.changed ? [s.changed.length] : [])]
   it.each([

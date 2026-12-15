@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// Feature 012, US3 : polices et zones de validator-api-client.
+// Polices et zones de validator-api-client.
 test('texte en Open Sans, titres en Fira Sans, polices chargées localement', async ({ page }) => {
   const remote: string[] = []
   page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) remote.push(r.url()) })

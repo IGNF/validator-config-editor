@@ -76,7 +76,7 @@ test('téléchargement permis avec des erreurs, nombre rappelé', async ({ page 
   expect(check.stdout).toContain('ERR-REFERENCE-TARGET')
 })
 
-test('le ZIP contient les fichiers créés par une correction (004)', async ({ page }) => {
+test('le ZIP contient les fichiers créés par une correction', async ({ page }) => {
   // Liste déclarée mais absente : copie depuis un autre modèle qui la déclare.
   const bis = join(config, 'cnig_PLU_2017_bis')
   cpSync(join(config, 'cnig_PLU_2017'), bis, { recursive: true })

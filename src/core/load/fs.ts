@@ -1,4 +1,4 @@
-// Accès en lecture à un dossier de configuration (plan R4). Les chemins sont relatifs à la
+// Accès en lecture à un dossier de configuration. Les chemins sont relatifs à la
 // racine de la configuration, avec '/' comme séparateur.
 export interface ConfigFs {
   /** Tous les fichiers `*.json` et `*.csv` sous la racine. */

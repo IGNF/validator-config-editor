@@ -4,7 +4,7 @@ import { applyChanges, dataOf, edit, openSession, textOf, undoEdit, type Session
 import { setAt } from '@core/edit/pointer'
 import { readConfig } from '../support/fixtures'
 
-// Feature 006, US1. Fixtures : cnig_SUP_A1_2016 copié en cnig_SUP_A2_2016 (préfixe de table A2_)
+// Fixtures : cnig_SUP_A1_2016 copié en cnig_SUP_A2_2016 (préfixe de table A2_)
 // et en cnig_SUP_A3_2016 (sans GESTIONNAIRE_SUP) ; cnig_PLU_2017 est hors famille.
 const A1 = 'cnig_SUP_A1_2016'
 const GEST = (m: string) => `${m}/types/GESTIONNAIRE_SUP.json`
@@ -129,7 +129,7 @@ describe('applyToEquivalents', () => {
   })
 })
 
-describe('fichiers attendus et listes (US2)', () => {
+describe('fichiers attendus et listes', () => {
   const FILES = (m: string) => `${m}/files.json`
   const indexIn = (s: Session, m: string, list: 'files' | 'codes', name: string) =>
     (dataOf(s, FILES(m)) as Record<string, { name: string }[]>)[list]!.findIndex((x) => x.name === name)
@@ -176,7 +176,7 @@ describe('fichiers attendus et listes (US2)', () => {
   })
 })
 
-describe('differingProperties (US3)', () => {
+describe('differingProperties', () => {
   it('propriétés principales qui diffèrent ; absent, vide et null équivalents', () => {
     const a = { type: 'String', constraints: { maxLength: 80, pattern: '[A-Z]+', enum: [] } }
     const b = { type: 'String', constraints: { maxLength: 120, required: false } }
@@ -196,7 +196,7 @@ describe('differingProperties (US3)', () => {
   })
 })
 
-// T005, SC-003 : configuration complète.
+// Configuration complète.
 describe.skipIf(!process.env.VCE_CONFIG_DIR)('configuration complète (VCE_CONFIG_DIR)', () => {
   it('NOMGEST de cnig_SUP_A1_2016 : 122 équivalents dans cnig_SUP, recherche et application < 1 s', async () => {
     const opened = await openSession(readConfig(process.env.VCE_CONFIG_DIR))

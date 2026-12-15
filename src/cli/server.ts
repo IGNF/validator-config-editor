@@ -40,7 +40,7 @@ function send(res: ServerResponse, status: number, body: string | Buffer, type =
   res.end(body)
 }
 
-/** Instantané de la configuration (contrat cli.md, GET /api/snapshot). */
+/** Instantané de la configuration (GET /api/snapshot). */
 export async function snapshot(fs: NodeConfigFs): Promise<{ root: string; files: Record<string, string> }> {
   const paths = await fs.listFiles()
   const texts = await Promise.all(paths.map((p) => fs.readText(p)))
@@ -65,7 +65,7 @@ function readBody(req: IncomingMessage): Promise<string | undefined> {
   })
 }
 
-/** PUT /api/file (contrat source-et-ecriture, plan 002 R8). */
+/** PUT /api/file. */
 async function writeFileRequest(options: ServeOptions, url: URL, req: IncomingMessage, res: ServerResponse) {
   const path = url.searchParams.get('path')
   const create = req.headers['if-none-match'] === '*'
@@ -101,7 +101,7 @@ function handler(options: ServeOptions, port: () => number) {
   const uiRoot = normalize(options.uiDir + sep)
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
-      // Anti DNS rebinding : seul l'hôte local est accepté (plan R6).
+      // Anti DNS rebinding : seul l'hôte local est accepté.
       const host = req.headers.host
       if (host !== `127.0.0.1:${port()}` && host !== `localhost:${port()}`) return send(res, 403, 'Hôte refusé')
       const url = new URL(req.url ?? '/', 'http://localhost')

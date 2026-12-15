@@ -60,7 +60,7 @@ function add() {
   opened.value = [table.value!.columns.length - 1]
 }
 
-// Résumé des contraintes ; le motif s'affiche avec ses variables, regex complète au survol (010).
+// Résumé des contraintes ; le motif s'affiche avec ses variables, regex complète au survol.
 function constraints(c: ColumnConstraints | undefined): { text: string; title?: string; regex?: string; tone?: string }[] {
   if (!c) return []
   const out: { text: string; title?: string; regex?: string; tone?: string }[] = []

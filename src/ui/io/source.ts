@@ -1,4 +1,4 @@
-// Source de configuration (plan 002, R1 ; contrat source-et-ecriture).
+// Source de configuration.
 
 export type SaveResult = { path: string; ok: true } | { path: string; ok: false; reason: 'conflict' | 'forbidden' | 'error'; message: string }
 

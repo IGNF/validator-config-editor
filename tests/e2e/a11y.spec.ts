@@ -10,7 +10,7 @@ async function audit(page: Page) {
   return violations.map((v) => `${v.id} (${v.impact}) : ${v.nodes.length} élément(s) — ${v.help}`)
 }
 
-// Chaque écran en thème clair et en thème sombre (012, SC-002).
+// Chaque écran en thème clair et en thème sombre.
 for (const scheme of ['light', 'dark'] as const) {
   for (const [name, hash, heading] of [
     ['accueil', '', 'Configuration'],

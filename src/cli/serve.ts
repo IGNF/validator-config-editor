@@ -17,7 +17,7 @@ function openBrowser(url: string) {
   spawn(command as string, args as string[], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref()
 }
 
-/** `vce serve` (contrat cli.md) : code de sortie en cas d'échec, serveur démarré sinon. */
+/** `vce serve` : code de sortie en cas d'échec, serveur démarré sinon. */
 export async function runServe(dir: string, options: ServeCliOptions, out: Output): Promise<number | RunningServer> {
   if (!(await stat(dir).then((s) => s.isDirectory(), () => false))) {
     out.error(`Dossier introuvable : ${dir}`)

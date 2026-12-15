@@ -1,7 +1,6 @@
-# Contrat : comparaison de deux modèles
+# Comparaison de deux modèles
 
-**Feature** : `011-comparaison-standards` | Produit par `compareModels` (cœur) et
-`vce compare --format json` (CLI).
+Format produit par `compareModels` (cœur) et `vce compare --format json` (CLI).
 
 ## Commande
 
@@ -77,8 +76,17 @@ Exemple tiré de `cnig_PLU_2022` → `cnig_PLU_2024`, abrégé (`…`) :
 ## Règles
 
 - **Rapprochement** : par nom pour les fichiers attendus, les tables (`TableModel.name`), les
-  colonnes et les listes ; par clé pour les lignes de codes (plan R5).
-- **Champs** : ceux du plan R3. Les `id`, les titres et l'ordre ne sont jamais comparés.
+  colonnes et les listes ; par clé pour les lignes de codes (voir ci-dessous).
+- **Champs** : les `id`, les titres et l'ordre ne sont jamais comparés. `maxLength` vaut -1
+  quand il n'y a pas de limite : la valeur reste brute, et l'interface l'affiche « sans limite ».
+
+  | Objet | Champs |
+  |---|---|
+  | dossier | `constraints.folderName`, `constraints.metadataSpecification` |
+  | fichier attendu | `type`, `mandatory` (absent : `WARN`, comme l'interface), `path`, `tableModel` |
+  | table | `constraints.conditions`, `constraints.foreignKeys` |
+  | colonne | `description`, `type`, `constraints.minLength`, `maxLength`, `required`, `presenceRequired`, `unique`, `enum`, `pattern` |
+
 - **`field`** : nom du champ, sans le préfixe `constraints.`. Pour une ligne de code, c'est le
   nom de la colonne.
 - **`old` et `new`** : valeurs brutes (chaîne, nombre, booléen), `null` si le champ est absent.
@@ -91,3 +99,17 @@ Exemple tiré de `cnig_PLU_2022` → `cnig_PLU_2024`, abrégé (`…`) :
   `rows.changed[].key` : valeurs de la clé de rapprochement, jointes par « , ».
 - **`total`** : nombre d'éléments ajoutés, retirés ou modifiés, toutes sections confondues
   (champ du dossier, fichier, table, colonne, liste, ligne).
+
+## Lignes des listes de codes
+
+- **Clé de rapprochement** : les colonnes cibles (`targetColumns`) de la première clé étrangère
+  qui vise la liste, dans le modèle comparé puis dans la référence (clés analysées avec
+  `parseForeignKey`). Sans clé étrangère : la première colonne.
+- **Clé de ligne** : les valeurs de la clé jointes par « , ».
+- **Résultat** : une ligne de même clé dont une autre colonne change est « modifiée », avec la
+  liste des cellules changées. Les autres lignes sont ajoutées ou retirées.
+- **Clés en double** dans l'une des listes : rapprochement par ligne entière, et aucune ligne
+  n'est « modifiée ».
+- **Colonnes** : les colonnes ajoutées ou retirées sont listées ; les lignes sont comparées sur
+  les colonnes communes.
+- **Contenu identique** : la liste n'est pas signalée, même si les chemins `data` diffèrent.

@@ -32,7 +32,7 @@ export function validateProject(project: Project): { checked: Map<string, Checke
     checked.set(model.name, c)
   }
 
-  // Configuration GpU (variables.json présent) : règles de l'import (010, R3-R4).
+  // Configuration GpU (variables.json présent) : règles de l'import.
   const gpu = project.variables !== undefined
   problems.push(...crossReferences(project, checked))
   if (gpu) problems.push(...readVariables(project.variables!).problems, ...gpuImportProblems(checked))
@@ -45,7 +45,7 @@ export interface CheckResult {
   problems: Problem[]
 }
 
-/** Valide une configuration déjà chargée ; problèmes triés (contrat problem-codes). */
+/** Valide une configuration déjà chargée ; problèmes triés. */
 export function checkLoaded(loaded: LoadResult): CheckResult {
   const { checked, problems } = validateProject(loaded.project)
   return { project: loaded.project, checked, problems: [...loaded.problems, ...problems].sort(compareProblems) }
@@ -57,7 +57,7 @@ export async function checkConfig(fs: ConfigFs): Promise<CheckResult> {
 }
 
 /**
- * Configuration dont le fichier JSON `path` a pour donnée `data` (édition, plan 002 R2) : seuls
+ * Configuration dont le fichier JSON `path` a pour donnée `data` (édition) : seuls
  * le modèle et le fichier concernés sont recopiés, rien n'est relu.
  */
 export function withData(project: Project, path: string, data: unknown): Project {

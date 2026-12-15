@@ -8,7 +8,7 @@ import { href } from '../router'
 import { useProject } from '../stores/project'
 import RegexText from './RegexText.vue'
 
-// Modification en série (feature 006, plan R6) : éléments équivalents de `source` dans les autres
+// Modification en série : éléments équivalents de `source` dans les autres
 // modèles, puis recopie d'une propriété vers ceux qui sont cochés.
 const props = defineProps<{ source: Source; label: string }>()
 const store = useProject()
@@ -64,13 +64,13 @@ function preselect() {
 watch(open, (o) => {
   if (!o) return
   all.value = false
-  // Site en lecture seule (013) : comparaison seulement.
+  // Site en lecture seule : comparaison seulement.
   tab.value = store.readOnly ? 'compare' : 'apply'
   unchecked.value = new Set()
   property.value = preselect()
 })
 
-// Tableau de comparaison (US3) : source en premier, propriétés principales, écarts à la source.
+// Tableau de comparaison : source en premier, propriétés principales, écarts à la source.
 const compared = computed(() => COMPARED[props.source.kind])
 const sourceModel = computed(() => props.source.file.slice(0, props.source.file.indexOf('/')))
 const rows = computed(() => [

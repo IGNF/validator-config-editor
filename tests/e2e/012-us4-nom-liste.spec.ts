@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// Feature 012, US4 : le nom d'une liste est celui de son fichier, ./codes/<nom>.csv, sans choix possible.
+// Le nom d'une liste est celui de son fichier, ./codes/<nom>.csv, sans choix possible.
 const PLU = 'cnig_PLU_2017'
 
 test('fichier de la liste ni affiché ni modifiable : le nom mène au CSV', async ({ page }) => {

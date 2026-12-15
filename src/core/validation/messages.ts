@@ -1,5 +1,5 @@
-// Catalogue des codes de problème (contrat specs/001-validation-globale/contracts/problem-codes.md).
-// `title` et `hint` : titre et conseil en clair pour un mainteneur de configuration (004, R7).
+// Catalogue des codes de problème.
+// `title` et `hint` : titre et conseil en clair pour un mainteneur de configuration.
 import type { Params, Severity } from './problems'
 
 interface Entry {

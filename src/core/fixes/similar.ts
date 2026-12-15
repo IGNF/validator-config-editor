@@ -1,4 +1,4 @@
-// Noms proches (004, R5) : distance de Levenshtein insensible à la casse.
+// Noms proches : distance de Levenshtein insensible à la casse.
 
 export function distance(a: string, b: string): number {
   const x = a.toLowerCase()

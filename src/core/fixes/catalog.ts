@@ -1,4 +1,4 @@
-// Corrections proposées pour un problème (004, R1, R4) : calculées sur l'état courant de la
+// Corrections proposées pour un problème : calculées sur l'état courant de la
 // session, appliquées par `applyChanges` en un seul pas d'historique.
 import { allIds, applyInOneStep, dataOf, textOf, type FileChange, type Session } from '../edit/session'
 import { addCode, addTableFile, codeName } from '../edit/operations'
@@ -16,7 +16,7 @@ export interface Fix {
   /** Ce que fait la correction, en clair. */
   label: string
   changes: FileChange[]
-  /** Correction sûre, applicable en groupe (US2). */
+  /** Correction sûre, applicable en groupe. */
   safe: boolean
 }
 
@@ -221,7 +221,7 @@ export function canFixAll(session: Session, problems: readonly Problem[]): boole
   })
 }
 
-/** Applique la correction de chaque problème en un seul pas (004 US2) ; undefined si impossible. */
+/** Applique la correction de chaque problème en un seul pas ; undefined si impossible. */
 export function fixAll(session: Session, problems: readonly Problem[], now = Date.now()): Session | undefined {
   if (!canFixAll(session, problems)) return undefined
   return applyInOneStep(

@@ -5,7 +5,7 @@ import { checkColumns, checkNewName, createCodeList } from '@core/edit/codelists
 import { go } from '../router'
 import { useProject } from '../stores/project'
 
-// Création d'une liste de codes vide dans le modèle courant (feature 005, US2).
+// Création d'une liste de codes vide dans le modèle courant.
 const props = defineProps<{ model: string }>()
 const store = useProject()
 const open = ref(false)

@@ -19,7 +19,7 @@ export function formatProblem(p: Problem): string {
   return `${p.file}${p.pointer !== undefined ? ':' + p.pointer : ''} ${p.code} ${p.message}`
 }
 
-/** `vce check` (contrat cli.md) ; renvoie le code de sortie. */
+/** `vce check` ; renvoie le code de sortie. */
 export async function runCheck(dir: string, options: CheckOptions, out: Output): Promise<number> {
   const isDir = await stat(dir).then((s) => s.isDirectory(), () => false)
   if (!isDir) {

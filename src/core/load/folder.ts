@@ -1,4 +1,4 @@
-// Dossier choisi dans le navigateur (plan 002, R9) : les fichiers arrivent avec un chemin relatif
+// Dossier choisi dans le navigateur : les fichiers arrivent avec un chemin relatif
 // commençant par le nom du dossier choisi (`webkitRelativePath`).
 
 export interface FolderSelection {

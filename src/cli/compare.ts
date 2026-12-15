@@ -65,7 +65,7 @@ export function formatComparison(c: Comparison): string[] {
   return lines
 }
 
-/** `vce compare` (contrat contracts/compare.md) ; renvoie le code de sortie. */
+/** `vce compare` ; renvoie le code de sortie. */
 export async function runCompare(reference: string, model: string, options: CompareOptions, out: Output): Promise<number> {
   const dirs = [resolve(reference), resolve(model)]
   for (const dir of dirs) {

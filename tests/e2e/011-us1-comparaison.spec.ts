@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 011, US1 : comparaison de deux modèles. cnig_PLU_2022 est une copie de cnig_PLU_2017.
+// Comparaison de deux modèles. cnig_PLU_2022 est une copie de cnig_PLU_2017.
 let server: TempServer
 
 test.beforeEach(async () => {
@@ -82,7 +82,7 @@ test('accessibilité de la comparaison', async ({ page }) => {
   expect(violations.map((v) => `${v.id} (${v.impact}) — ${v.help}`)).toEqual([])
 })
 
-test('contenu des listes de codes : lignes ajoutées, retirées, modifiées (US2)', async ({ page }) => {
+test('contenu des listes de codes : lignes ajoutées, retirées, modifiées', async ({ page }) => {
   const path = join(server.dir, 'cnig_PLU_2022/codes/PrescriptionUrbaType.csv')
   const lines = readFileSync(path, 'utf8').trimEnd().split('\n')
   lines[2] = lines[2]!.replace('Espace boisé classé à protéger', 'EBC à protéger')

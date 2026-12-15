@@ -1,6 +1,6 @@
 ## Objet
 
-<!-- [NNN/USk] Résumé en une ou deux phrases. -->
+<!-- Résumé en une ou deux phrases. -->
 
 Closes #
 
@@ -10,7 +10,6 @@ Closes #
 
 ## Vérification
 
-- [ ] Scénarios d'acceptation de l'issue cochés
 - [ ] Tests ajoutés avant le code (unitaires et/ou bout en bout)
 - [ ] CI verte
-- [ ] Principes respectés (`docs/principes.md`), ou dérogation justifiée dans `plan.md`
+- [ ] Principes respectés (`docs/principes.md`), ou dérogation justifiée ci-dessus

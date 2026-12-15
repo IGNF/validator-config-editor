@@ -141,7 +141,7 @@ describe('checkColumns', () => {
   })
 })
 
-// Feature 012, US4 : nom de la liste égal au nom de son fichier.
+// Nom de la liste égal au nom de son fichier.
 describe('listNameOf / renameCodeList', () => {
   const config = (edit: (f: Map<string, string>) => void) => {
     const f = readConfig()
@@ -189,7 +189,7 @@ describe('listNameOf / renameCodeList', () => {
   })
 })
 
-// SC-003 : aucun écart entre nom et fichier dans les configurations connues.
+// Aucun écart entre nom et fichier dans les configurations connues.
 describe('WARN-CODE-NAME-FILE sur les configurations connues', () => {
   it.each(['dgpr', 'naviforest', 'ppr'])('%s', async (name) => {
     const { join } = await import('node:path')

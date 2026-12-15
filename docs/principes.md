@@ -1,7 +1,6 @@
 # Principes du projet
 
-Ces principes s'appliquent à toutes les features. Chaque `plan.md` les vérifie explicitement,
-dans une section « Vérification des principes ». Toute dérogation est justifiée dans le plan.
+Ces principes s'appliquent à toutes les évolutions. Toute dérogation est justifiée dans la PR.
 
 ## I. Le format du validator est la source de vérité
 
@@ -39,12 +38,12 @@ git.
 
 Le paquet publié n'a aucune dépendance d'exécution : la CLI n'utilise que la bibliothèque
 standard de Node, les validateurs Ajv sont compilés à l'avance et l'interface est construite
-statiquement. Toute nouvelle dépendance, même de développement, est justifiée dans le plan de
-la feature. Les versions sont figées (pas de `^`).
+statiquement. Toute nouvelle dépendance, même de développement, est justifiée dans la PR. Les
+versions sont figées (pas de `^`).
 
 ## VII. Français
 
-L'interface, les messages, les specs, les issues, les PR et les messages de commit sont en
+L'interface, les messages, la documentation, les issues, les PR et les messages de commit sont en
 français. Les identifiants de code peuvent rester en anglais.
 
 ## Stack

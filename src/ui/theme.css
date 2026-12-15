@@ -1,4 +1,4 @@
-/* Polices et zones de l'interface (feature 012, plan R3–R4), d'après validator-api-client :
+/* Polices et zones de l'interface, d'après validator-api-client :
    Open Sans pour le texte, Fira Sans pour les titres ; arbre et problèmes sur fond clair. */
 :root {
   --v-font-body: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
