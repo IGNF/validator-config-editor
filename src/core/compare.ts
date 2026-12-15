@@ -1,4 +1,4 @@
-// Comparaison de deux modèles d'une configuration (feature 011, plan R1–R5, contrat compare.md) :
+// Comparaison de deux modèles d'une configuration :
 // éléments rapprochés par nom, comme StandardComparator (GpU) ; lignes des listes de codes par
 // clé. Ni les `id`, ni les titres, ni l'ordre ne sont comparés.
 import { resolvePath } from './model/paths'
@@ -39,7 +39,7 @@ export interface RowChange {
   changes: Change[]
 }
 
-/** Contenu d'une liste de codes présente des deux côtés (US2) ; lignes en valeurs jointes par « , ». */
+/** Contenu d'une liste de codes présente des deux côtés ; lignes en valeurs jointes par « , ». */
 export interface CodeListContent {
   name: string
   columns: { added: string[]; removed: string[] }
@@ -157,7 +157,7 @@ function keyColumns(list: string, tables: readonly TableModel[][]): string[] | u
 }
 
 /**
- * Contenu de deux versions d'une liste (plan R5) : lignes rapprochées par la clé (colonnes de la clé
+ * Contenu de deux versions d'une liste : lignes rapprochées par la clé (colonnes de la clé
  * étrangère, sinon la première colonne), sur les colonnes communes. Clés en double : rapprochement
  * par ligne entière. `undefined` si rien ne change.
  */

@@ -23,7 +23,7 @@ export class ServerSource implements ConfigSource {
     const results: SaveResult[] = []
     for (const [path, text] of changes) {
       try {
-        // Fichier créé (correction, feature 004) : If-None-Match ; sinon empreinte du texte lu.
+        // Fichier créé (correction) : If-None-Match ; sinon empreinte du texte lu.
         const original = originals.get(path)
         const precondition: Record<string, string> = original === undefined ? { 'If-None-Match': '*' } : { 'If-Match': `"${await sha256(original)}"` }
         const response = await fetch(`api/file?path=${encodeURIComponent(path)}`, {

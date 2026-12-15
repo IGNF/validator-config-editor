@@ -1,5 +1,5 @@
-// Archive ZIP sans compression (méthode « stockage »), sans dépendance (plan 002, R7 ; contrat
-// source-et-ecriture). Noms en UTF-8 (bit 11), pas de ZIP64.
+// Archive ZIP sans compression (méthode « stockage »), sans dépendance. Noms en UTF-8 (bit 11),
+// pas de ZIP64.
 
 export interface ZipEntry {
   path: string

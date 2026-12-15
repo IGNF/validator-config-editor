@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 008, US1 : télécharger le fichier affiché, dans vce serve.
+// Télécharger le fichier affiché, dans vce serve.
 let server: TempServer
 const FILES = 'cnig_PLU_2017/files.json'
 

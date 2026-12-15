@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { serveCopy, type TempServer } from './support/serve'
 
-// Feature 010, US1 : regex affichées avec les variables de variables.json (vce serve).
+// Regex affichées avec les variables de variables.json (vce serve).
 const ROOT = join(import.meta.dirname, '../..')
 const ZONE_URBA = 'cnig_PLU_2017/types/ZONE_URBA.json'
 let server: TempServer

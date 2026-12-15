@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
-// Feature 008, US2 : télécharger un modèle en ZIP (éditeur en ligne).
+// Télécharger un modèle en ZIP (éditeur en ligne).
 const ROOT = join(import.meta.dirname, '../../..')
 const PLU = 'cnig_PLU_2017'
 let tmp: string

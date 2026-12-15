@@ -1,4 +1,4 @@
-// Variables d'affichage des regex (feature 010, plan R2) : dictionnaire `variables.json` (nom ->
+// Variables d'affichage des regex : dictionnaire `variables.json` (nom ->
 // regex), partagé avec le GpU. Les configurations ne contiennent que les regex ; les variables
 // ne servent qu'à l'affichage.
 import type { JsonFile } from './model/types'

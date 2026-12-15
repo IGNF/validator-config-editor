@@ -11,14 +11,14 @@ const alias = {
   '@cli': fileURLToPath(new URL('./src/cli', import.meta.url)),
 }
 
-// GitHub Pages n'envoie pas d'en-têtes : la CSP est mise en <meta> (plan 002, R10).
+// GitHub Pages n'envoie pas d'en-têtes : la CSP est mise en <meta>.
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
 const cspMeta = (): Plugin => ({
   name: 'csp-meta',
   transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
 })
 
-// Licences des polices embarquées (OFL-1.1, 012 R4) : livrées avec le build, à côté des polices.
+// Licences des polices embarquées (OFL-1.1) : livrées avec le build, à côté des polices.
 const fontLicences = (): Plugin => ({
   name: 'font-licences',
   generateBundle() {

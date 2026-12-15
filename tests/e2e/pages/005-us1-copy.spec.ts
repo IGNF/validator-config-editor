@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
-// Feature 005, US1 : copier une liste de codes existante (éditeur en ligne).
+// Copier une liste de codes existante (éditeur en ligne).
 const ROOT = join(import.meta.dirname, '../../..')
 const PLU = 'cnig_PLU_2017'
 const MEC = 'GPU_MEC_2025'

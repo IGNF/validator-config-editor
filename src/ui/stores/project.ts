@@ -40,7 +40,7 @@ export const useProject = defineStore('project', () => {
     }
   }
 
-  /** Site en lecture seule (013, R3) : aucune modification possible, quel que soit le contrôle. */
+  /** Site en lecture seule : aucune modification possible, quel que soit le contrôle. */
   const readOnly = computed(() => source.value?.kind === 'site')
 
   const result = computed(() => session.value?.result)
@@ -75,14 +75,14 @@ export const useProject = defineStore('project', () => {
   const isEdited = (path: string) => !!session.value && isChanged(session.value, path)
   const isModelEdited = (model: string) => [...changed.value.keys()].some((p) => p.startsWith(model + '/'))
 
-  /** Corrections proposées pour un problème, dans l'état courant (feature 004). */
+  /** Corrections proposées pour un problème, dans l'état courant. */
   const fixes = (problem: Problem) => (session.value ? fixesFor(session.value, problem) : [])
   /** Applique des modifications de fichiers en un seul pas (correction, copie de liste…). */
   function apply(changes: readonly FileChange[]) {
     if (session.value && changes.length && !readOnly.value) session.value = applyChanges(session.value, changes)
   }
   const applyFix = (fix: Fix) => apply(fix.changes)
-  /** Correction groupée (004 US2) : possible si chaque problème a une seule correction sûre. */
+  /** Correction groupée : possible si chaque problème a une seule correction sûre. */
   const canFixAll = (problems: readonly Problem[]) => !!session.value && canFixAllIn(session.value, problems)
   function fixAll(problems: readonly Problem[]) {
     const next = session.value && !readOnly.value && fixAllIn(session.value, problems)
@@ -93,7 +93,7 @@ export const useProject = defineStore('project', () => {
   const exported = shallowRef<ReadonlyMap<string, unknown>>()
   const pending = computed(() => changed.value.size > 0 && session.value?.edited !== exported.value)
 
-  // Variables d'affichage des regex (010) : dictionnaire variables.json s'il est présent et valide,
+  // Variables d'affichage des regex : dictionnaire variables.json s'il est présent et valide,
   // avec les noms propres à la famille du modèle (alias, ex. IDGEST pour les SUP).
   const dictionary = computed(() => {
     const file = session.value?.result.project.variables
@@ -121,7 +121,7 @@ export const useProject = defineStore('project', () => {
   /** Message affiché après un téléchargement ou un enregistrement. */
   const notice = ref<string>()
 
-  // Octets d'un fichier (contrat source-et-ecriture) : ceux d'origine s'il n'est pas modifié.
+  // Octets d'un fichier : ceux d'origine s'il n'est pas modifié.
   async function bytes(s: Session, path: string): Promise<Uint8Array> {
     const text = textOf(s, path) ?? ''
     if (!isChanged(s, path)) {
@@ -132,7 +132,7 @@ export const useProject = defineStore('project', () => {
   }
 
   /**
-   * Télécharge une portée (plan 008, R2) : toute la configuration ou un modèle en ZIP, ou un
+   * Télécharge une portée : toute la configuration ou un modèle en ZIP, ou un
    * fichier seul.
    * Seul le téléchargement de toute la configuration retire l'avertissement avant de quitter.
    */

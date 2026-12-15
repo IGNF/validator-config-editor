@@ -9,6 +9,7 @@ et le versionnement sur [Semantic Versioning](http://semver.org/).
 
 ### Added
 
+- `vce site` écrit la liste des modèles, `api/models.json` (dossier, nom, titre et description de chaque modèle, 18 Ko pour `validator-config-gpu`), pour qu'une application propose tous les modèles d'un dépôt publié sans lire l'instantané. Le workflow d'exemple publie aussi les modèles bruts (`config/<dossier>/files.json`).
 - Édition des options par défaut d'un modèle (onglet « Modèle », « Options de validation par défaut ») : seuils de complexité et de taille minimale en grille (activation avec les valeurs du standard PPR, `-1` désactive un seuil), plugins par défaut (CNIG, DGPR, PCRS). Les autres options de `defaultOptions` sont conservées ; la propriété disparaît quand plus rien n'est déclaré.
 - Options `encoding`, `string-all`, `dgpr-tolerance`, `dgpr-simplify`, `dgpr-skip-inclusion` et `dgpr-skip-graph-topology` de `defaultOptions` : validées par `vce check` (nombres de 0 à 9999, booléens `"true"`/`"false"`) et modifiables dans l'éditeur.
 - Option `plugins` de `defaultOptions` validée par `vce check` (noms séparés par des virgules, `NONE` refusé : réservé à la ligne de commande). Prévue pour une version du validator qui la lit ; un jar plus ancien l'ignore.

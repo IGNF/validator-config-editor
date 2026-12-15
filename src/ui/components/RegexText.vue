@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useProject } from '../stores/project'
 
-// Regex affichée avec ses variables (feature 010) ; regex complète au survol. Une variable
+// Regex affichée avec ses variables ; regex complète au survol. Une variable
 // s'affiche par son nom seul, sans chevrons ; facultative (_OPT), elle est en jaune sans le suffixe.
 const props = defineProps<{ value: string | undefined; model?: string }>()
 const store = useProject()

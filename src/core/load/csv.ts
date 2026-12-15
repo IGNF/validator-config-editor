@@ -6,14 +6,14 @@ export interface CsvError {
   params: Record<string, string | number>
 }
 
-/** Échec : toutes les lignes de longueur incorrecte sont signalées (004, R6). */
+/** Échec : toutes les lignes de longueur incorrecte sont signalées. */
 export type CsvParseResult = { ok: true; csv: Csv } | { ok: false; errors: CsvError[] }
 
 const fail = (error: CsvError): CsvParseResult => ({ ok: false, errors: [error] })
 
 // Découpe un CSV RFC 4180 (séparateur virgule) en enregistrements, avec la ligne de début de
 // chaque enregistrement. Gère guillemets, guillemets doublés, sauts de ligne entre guillemets,
-// \r\n et BOM (plan R7).
+// \r\n et BOM.
 function records(text: string): { fields: string[]; line: number }[] | { unclosedAt: number } {
   const out: { fields: string[]; line: number }[] = []
   let fields: string[] = []

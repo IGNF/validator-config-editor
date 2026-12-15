@@ -8,7 +8,7 @@ import { fixesFor } from '@core/fixes/catalog'
 import { checkConfig } from '@core/validation/validate'
 import { editJson, FIXTURES, memoryFs, readConfig } from '../../support/fixtures'
 
-// Feature 010, US2 : règles de l'import GpU, sur une configuration avec variables.json.
+// Règles de l'import GpU, sur une configuration avec variables.json.
 const DICTIONARY = readFileSync(join(import.meta.dirname, '../../fixtures/variables.json'), 'utf8')
 const PLU = 'cnig_PLU_2017'
 const MEC = 'GPU_MEC_2025'
@@ -81,7 +81,7 @@ describe('configuration GpU (variables.json)', () => {
   })
 })
 
-// US3 : les créations de l'éditeur ont un id absent de toute la configuration (FR-004).
+// Les créations de l'éditeur ont un id absent de toute la configuration.
 describe('identifiants des créations sur une configuration GpU', () => {
   const created = (before: Set<string>, after: Session) => [...allIds(after)].filter((id) => !before.has(id))
 

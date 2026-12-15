@@ -1,4 +1,4 @@
-// Édition du dictionnaire `variables.json` (feature 010) : variables (nom -> regex) et alias par
+// Édition du dictionnaire `variables.json` : variables (nom -> regex) et alias par
 // famille. Fonctions pures sur la donnée JSON ; seul le dictionnaire change, les regex des modèles
 // restent telles quelles (elles ne contiennent jamais de nom de variable).
 

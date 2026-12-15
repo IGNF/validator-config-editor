@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { serveCopy } from './support/serve'
 
-// Feature 012, US1 et US2 : arbre réduit aux modèles, élément courant mis en évidence, listes depuis la vue du modèle.
+// Arbre réduit aux modèles, élément courant mis en évidence, listes depuis la vue du modèle.
 const SUP = 'cnig_SUP_A1_2016'
 
 test('arbre : modèles seuls, un clic ouvre la vue du modèle', async ({ page }) => {

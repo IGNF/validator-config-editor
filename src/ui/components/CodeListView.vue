@@ -62,7 +62,7 @@ async function addRow() {
           <tr><th class="ln" scope="col">Ligne</th><th v-for="h in csv.header" :key="h" scope="col">{{ h }}</th><th v-if="editable" class="actions"><span class="sr-only">Actions</span></th></tr>
         </thead>
         <tbody>
-          <!-- Pointeur '/<ligne>' : la ligne 1 est l'en-tête (contrat problem-codes). -->
+          <!-- Pointeur '/<ligne>' : la ligne 1 est l'en-tête. -->
           <tr v-for="(row, i) in csv.rows" :key="i" :data-pointer="`/${i + 2}`">
             <td class="ln">{{ i + 2 }}</td>
             <td v-for="(v, j) in csv.header.map((_, k) => row[k] ?? '')" :key="j">

@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
-// Sélection encodée dans le fragment d'URL (plan R12) : #/<fichier>?p=<pointeur JSON>.
-// Un dossier de modèle se termine par « / ». Comparaison (011, R6) : #/<modèle>/?compare=<référence>.
+// Sélection encodée dans le fragment d'URL : #/<fichier>?p=<pointeur JSON>.
+// Un dossier de modèle se termine par « / ». Comparaison : #/<modèle>/?compare=<référence>.
 export interface Route {
   file: string
   pointer?: string

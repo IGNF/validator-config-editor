@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
-// Feature 008, US1 : télécharger le fichier affiché (éditeur en ligne).
+// Télécharger le fichier affiché (éditeur en ligne).
 const ROOT = join(import.meta.dirname, '../../..')
 const ZONE_URBA = 'cnig_PLU_2017/types/ZONE_URBA.json'
 const LIST = 'cnig_PLU_2017/codes/ListeEtatPLU.csv'
@@ -47,7 +47,7 @@ test('fichier modifié : seule la ligne modifiée diffère, et la modification r
   const before = readFileSync(join(config, ZONE_URBA), 'utf8').split('\n')
   const after = (await downloadFile(page, 'ZONE_URBA.json')).toString().split('\n')
   expect(after.filter((l, i) => l !== before[i])).toEqual(['                "maxLength": 5'])
-  // FR-005 : un téléchargement partiel ne vaut pas téléchargement de la configuration.
+  // Un téléchargement partiel ne vaut pas téléchargement de la configuration.
   await expect(page.getByTestId('changed-count')).toHaveText('1 fichier(s) modifié(s)')
   await expect(page.getByTestId('edited')).toBeVisible()
   const dialog = page.waitForEvent('dialog')

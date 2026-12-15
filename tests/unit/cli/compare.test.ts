@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { main } from '@cli/main'
 import { FIXTURES } from '../../support/fixtures'
 
-// Feature 011, US3 : vce compare (contrat contracts/compare.md).
+// `vce compare`.
 async function run(...argv: string[]) {
   const stdout: string[] = []
   const stderr: string[] = []
@@ -44,7 +44,7 @@ describe('vce compare', () => {
     expect(r.stdout).toMatch(/3 différences$/)
   })
 
-  it('--format json : conforme au contrat', async () => {
+  it('--format json : conforme à docs/compare.md', async () => {
     const r = await run('compare', PLU(), COPY(), '--format', 'json')
     expect(r.code).toBe(0)
     const json = JSON.parse(r.stdout)

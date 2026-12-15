@@ -1,8 +1,7 @@
 name: Release
 
 # Publie la version de package.json (main) sous forme d'un tag vX.Y.Z pointant sur un commit
-# qui contient dist/ : les dépôts de configuration installent l'outil sans build ni dépendance
-# (plan 001, R1).
+# qui contient dist/ : les dépôts de configuration installent l'outil sans build ni dépendance.
 on:
   workflow_dispatch:
 

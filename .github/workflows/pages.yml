@@ -1,7 +1,7 @@
 name: Pages
 
-# Publie l'éditeur en ligne (build « pages ») sur GitHub Pages à chaque push sur main
-# (plan 002, R10). Prérequis : Settings → Pages → Source : GitHub Actions.
+# Publie l'éditeur en ligne (build « pages ») sur GitHub Pages à chaque push sur main.
+# Prérequis : Settings → Pages → Source : GitHub Actions.
 on:
   push:
     branches: [main]

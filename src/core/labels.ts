@@ -1,4 +1,4 @@
-// Libellés métier et familles de modèles (004, R9).
+// Libellés métier et familles de modèles.
 
 export const MANDATORY_LABELS: Record<string, string> = {
   ERROR: 'Obligatoire',

@@ -144,7 +144,7 @@ describe('règles propres au format', () => {
 })
 
 describe.skipIf(!process.env.VCE_CONFIG_DIR)('configuration complète (VCE_CONFIG_DIR)', () => {
-  it('se valide en moins de 5 s (SC-001)', async () => {
+  it('se valide en moins de 5 s', async () => {
     const start = performance.now()
     const result = await checkConfig(memoryFs(readConfig(process.env.VCE_CONFIG_DIR)))
     expect(result.project.models.size).toBeGreaterThan(100)

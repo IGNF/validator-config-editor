@@ -4,7 +4,7 @@ import { canFixAll, fixAll, fixesFor } from '@core/fixes/catalog'
 import { countProblems } from '@core/validation/problems'
 import { readConfig } from '../../support/fixtures'
 
-// SC-001 (004) : sur la configuration complète (ex. validator-config-gpu, json-source).
+// Sur la configuration complète (ex. validator-config-gpu, json-source).
 describe.skipIf(!process.env.VCE_CONFIG_DIR)('corrections sur la configuration complète', () => {
   it('propose une correction pour la quasi-totalité des problèmes, et leur application laisse 0 erreur', async () => {
     let session = await openSession(readConfig(process.env.VCE_CONFIG_DIR))

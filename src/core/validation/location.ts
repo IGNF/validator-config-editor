@@ -1,4 +1,4 @@
-// Localisation lisible d'un problème (004, R8) : nom du fichier et de l'élément, déduits de la
+// Localisation lisible d'un problème : nom du fichier et de l'élément, déduits de la
 // donnée plutôt qu'un pointeur JSON.
 import type { Project } from '../model/types'
 import { parsePointer } from '../pointer'

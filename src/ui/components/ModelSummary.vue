@@ -3,7 +3,7 @@ import { mdiAlertCircleOutline, mdiCheckCircleOutline } from '@mdi/js'
 import { computed } from 'vue'
 import { useProject } from '../stores/project'
 
-// Problèmes d'un modèle (004 US4) : bandeau coloré selon l'état, lien vers le panneau filtré.
+// Problèmes d'un modèle : bandeau coloré selon l'état, lien vers le panneau filtré.
 const props = defineProps<{ name: string }>()
 const store = useProject()
 const counts = computed(() => store.countsByModel.get(props.name) ?? { errors: 0, warnings: 0 })

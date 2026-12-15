@@ -1,4 +1,4 @@
-// Création et copie de listes de codes (plan 005, R1) : modifications de fichiers à appliquer
+// Création et copie de listes de codes : modifications de fichiers à appliquer
 // en un seul pas (CSV créé et déclaration dans files.json).
 import { isUrl, listNameOf, resolvePath } from '../model/paths'
 import { parseForeignKey, rewriteForeignKey } from '../validation/foreign-key'
@@ -89,7 +89,7 @@ export function createCodeList(session: Session, model: string, name: string, co
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v)
 
 /**
- * Déclaration `index` de `model` pointée vers `data`, nommée comme son fichier (feature 012, R5) :
+ * Déclaration `index` de `model` pointée vers `data`, nommée comme son fichier :
  * `data`, `name`, `title` s'il suivait l'ancien nom, et clés étrangères des tables du modèle vers
  * l'ancien nom, en un seul pas. Refusé si le nouveau nom est déjà déclaré dans le modèle.
  */

@@ -5,7 +5,7 @@ import type { ConfigFs } from '@core/load/fs'
 const isInside = (root: string, path: string) => path === root || path.startsWith(root + sep)
 
 /**
- * Lecture d'un dossier de configuration sur disque (plan R4, R6) : seuls les `*.json` et `*.csv`
+ * Lecture d'un dossier de configuration sur disque : seuls les `*.json` et `*.csv`
  * sont listés, et un lien symbolique qui sort du dossier est ignoré.
  */
 export class NodeConfigFs implements ConfigFs {
@@ -50,7 +50,7 @@ export class NodeConfigFs implements ConfigFs {
   }
 
   /**
-   * Crée un fichier `<modèle>/codes/…` ou `<modèle>/types/…` dans un modèle existant (004, R3) ;
+   * Crée un fichier `<modèle>/codes/…` ou `<modèle>/types/…` dans un modèle existant ;
    * échoue si le fichier existe déjà.
    */
   async createText(path: string, text: string): Promise<void> {

@@ -24,10 +24,10 @@ import { isSite, SiteSource } from './io/site'
 const store = useProject()
 // Éditeur en ligne (build « pages ») : pas de serveur, l'utilisateur choisit un dossier.
 const online = import.meta.env.MODE === 'pages'
-// Site en lecture seule produit par `vce site` (013) : instantané statique, champs en lecture seule.
+// Site en lecture seule produit par `vce site` : instantané statique, champs en lecture seule.
 const site = isSite()
 const siteSource = site ? new SiteSource() : undefined
-// Champs : pas d'espace réservé sous un champ sans message ; en lecture seule (013), non modifiables.
+// Champs : pas d'espace réservé sous un champ sans message ; en lecture seule, non modifiables.
 const FIELDS = { VTextField: { hideDetails: 'auto' }, VTextarea: { hideDetails: 'auto' }, VSelect: { hideDetails: 'auto' }, VCombobox: { hideDetails: 'auto' } }
 const READ_ONLY = { VTextField: { hideDetails: 'auto', readonly: true }, VTextarea: { hideDetails: 'auto', readonly: true }, VSelect: { hideDetails: 'auto', readonly: true }, VCombobox: { hideDetails: 'auto', readonly: true }, VCheckbox: { readonly: true } }
 const showHome = ref(false)

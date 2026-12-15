@@ -1,4 +1,4 @@
-// Identifiants des nouveaux objets (plan 002, R6) : 32 caractères hexadécimaux, uniques dans la
+// Identifiants des nouveaux objets : 32 caractères hexadécimaux, uniques dans la
 // configuration.
 
 export type RandomBytes = (bytes: Uint8Array) => void

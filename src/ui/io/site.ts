@@ -1,6 +1,6 @@
 import { readJson, type ConfigSource } from './source'
 
-/** Site en lecture seule produit par `vce site` (feature 013, plan R2) : instantané statique, sans écriture. */
+/** Site en lecture seule produit par `vce site` : instantané statique, sans écriture. */
 export class SiteSource implements ConfigSource {
   readonly kind = 'site'
   label = ''

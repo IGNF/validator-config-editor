@@ -1,6 +1,7 @@
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, join, relative, resolve } from 'node:path'
 import pkg from '../../package.json' with { type: 'json' }
+import type { DocumentModel, Project } from '@core/model/types'
 import { checkConfig, summarize } from '@core/validation/validate'
 import type { Output } from './check'
 import { NodeConfigFs } from './fs'
@@ -16,8 +17,24 @@ const MARKER = '.vce-site'
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 const exists = (path: string) => stat(path).then(() => true, () => false)
 
+const text = (value: unknown) => (typeof value === 'string' && value !== '' ? value : undefined)
+
 /**
- * `vce site` (feature 013, plan R1) : site statique en lecture seule, copie de l'interface livrée,
+ * Liste légère des modèles, pour les applications qui proposent les modèles d'un dépôt publié
+ * (ex. validator-api-client) : GitHub Pages ne liste pas les dossiers, et l'instantané est trop lourd.
+ * Un modèle sans `files.json` lisible ou sans nom n'y figure pas.
+ */
+function modelIndex(project: Project) {
+  return [...project.models.values()].flatMap((model) => {
+    const data = model.document?.data as Partial<DocumentModel> | undefined
+    const name = text(data?.name)
+    if (!name) return []
+    return [{ dir: model.name, name, title: text(data?.title), description: text(data?.description) }]
+  })
+}
+
+/**
+ * `vce site` : site statique en lecture seule, copie de l'interface livrée,
  * instantané `api/snapshot.json` et balise `vce-mode` ; renvoie le code de sortie.
  */
 export async function runSite(dir: string, output: string, options: SiteOptions, out: Output): Promise<number> {
@@ -58,6 +75,7 @@ export async function runSite(dir: string, output: string, options: SiteOptions,
   const snap = await snapshot(fs)
   await mkdir(join(target, 'api'), { recursive: true })
   await writeFile(join(target, 'api', 'snapshot.json'), JSON.stringify({ root: options.title ?? basename(fs.root), files: snap.files, version: pkg.version }))
+  await writeFile(join(target, 'api', 'models.json'), JSON.stringify({ version: pkg.version, models: modelIndex(result.project) }))
   await writeFile(join(target, MARKER), `${pkg.version}\n`)
   await writeFile(join(target, '.nojekyll'), '')
 

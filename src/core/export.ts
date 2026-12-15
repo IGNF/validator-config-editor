@@ -1,4 +1,4 @@
-// Portée d'un téléchargement (plan 008, R1) : toute la configuration, un modèle ou un fichier.
+// Portée d'un téléchargement : toute la configuration, un modèle ou un fichier.
 import { allFiles, type Session } from './edit/session'
 import { isUrl, resolvePath, tableModelRef } from './model/paths'
 

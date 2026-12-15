@@ -1,4 +1,4 @@
-// Éléments équivalents de plusieurs modèles et modification en série (feature 006, plan R1–R5) :
+// Éléments équivalents de plusieurs modèles et modification en série :
 // colonnes de même nom dans des tables équivalentes, fichiers attendus et déclarations de listes
 // de même nom. Seule la propriété choisie est recopiée ; les `id` ne sont pas touchés.
 import { getAt } from './edit/pointer'
@@ -21,7 +21,7 @@ export interface Equivalent {
   pointer: string
   /** Donnée courante de l'élément, modifications de la session comprises. */
   data: unknown
-  /** Faux si le fichier n'est pas conforme à son schéma : l'élément n'est pas modifié (FR-004). */
+  /** Faux si le fichier n'est pas conforme à son schéma : l'élément n'est pas modifié. */
   editable: boolean
 }
 
@@ -31,7 +31,7 @@ export interface Equivalents {
   absent: string[]
 }
 
-/** Propriétés recopiables, en pointeurs relatifs à l'élément (plan R4). */
+/** Propriétés recopiables, en pointeurs relatifs à l'élément. */
 export const PROPERTIES: Record<Kind, readonly string[]> = {
   column: ['/type', '/title', '/description', '/constraints/required', '/constraints/presenceRequired', '/constraints/unique',
     '/constraints/minLength', '/constraints/maxLength', '/constraints/pattern', '/constraints/enum', '/constraints/enumSeparator',
@@ -40,7 +40,7 @@ export const PROPERTIES: Record<Kind, readonly string[]> = {
   code: ['/data', '/title'],
 }
 
-/** Propriétés principales du tableau de comparaison (US3). */
+/** Propriétés principales du tableau de comparaison. */
 export const COMPARED: Record<Kind, readonly string[]> = {
   column: ['/type', '/constraints/required', '/constraints/presenceRequired', '/constraints/unique', '/constraints/minLength',
     '/constraints/maxLength', '/constraints/pattern', '/constraints/enum', '/constraints/enumSeparator'],

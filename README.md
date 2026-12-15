@@ -47,4 +47,4 @@ Options, codes de sortie et fonctions de l'éditeur : [docs/utilisation.md](docs
 
 ## Contribuer
 
-Voir [docs/](docs/README.md) : développement, principes, workflow spec → issue → PR.
+Voir [docs/](docs/README.md) : développement, principes, publication d'une version.

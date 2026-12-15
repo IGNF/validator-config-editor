@@ -11,7 +11,7 @@ import FileFrame from './FileFrame.vue'
 import NotConformant from './NotConformant.vue'
 import ProblemBadge from './ProblemBadge.vue'
 
-// Dictionnaire des variables (variables.json, feature 010) : variables, regex et alias par famille.
+// Dictionnaire des variables (variables.json) : variables, regex et alias par famille.
 // Seul le dictionnaire change : les regex des modèles restent telles quelles.
 defineProps<{ file: string }>()
 const store = useProject()

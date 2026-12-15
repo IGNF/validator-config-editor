@@ -6,7 +6,7 @@ import pkg from '../../../package.json' with { type: 'json' }
 import { main } from '@cli/main'
 import { FIXTURES } from '../../support/fixtures'
 
-// Feature 013, US1 : vce site.
+// `vce site`.
 let tmp: string
 let config: string
 let ui: string
@@ -45,6 +45,33 @@ describe('vce site', () => {
     expect(snapshot.files['cnig_PLU_2017/files.json']).toBe(readFileSync(join(config, 'cnig_PLU_2017/files.json'), 'utf8'))
     expect(readFileSync(join(out, '.vce-site'), 'utf8').trim()).toBe(pkg.version)
     expect(existsSync(join(out, '.nojekyll'))).toBe(true)
+  })
+
+  it('liste des modèles api/models.json : dossier, nom, titre, description', async () => {
+    expect((await run('site', config, out)).code).toBe(0)
+    const index = JSON.parse(readFileSync(join(out, 'api', 'models.json'), 'utf8'))
+    expect(index.version).toBe(pkg.version)
+    expect(index.models).toHaveLength(3)
+    expect(index.models).toContainEqual({
+      dir: 'cnig_PLU_2017',
+      name: 'cnig_PLU_2017',
+      title: 'cnig_PLU_2017',
+      description: 'maillage_PLU_datappro(_part)',
+    })
+  })
+
+  it('liste des modèles : dossier distinct du nom, titre absent, files.json illisible', async () => {
+    const plu = join(config, 'cnig_PLU_2017/files.json')
+    const doc = JSON.parse(readFileSync(plu, 'utf8'))
+    doc.name = 'cnig_PLU 2017'
+    delete doc.title
+    delete doc.description
+    writeFileSync(plu, JSON.stringify(doc))
+    writeFileSync(join(config, 'GPU_MEC_2025/files.json'), '{')
+    expect((await run('site', config, out)).code).toBe(0)
+    const { models } = JSON.parse(readFileSync(join(out, 'api', 'models.json'), 'utf8'))
+    expect(models.map((m: { dir: string }) => m.dir)).toEqual(['cnig_PLU_2017', 'cnig_SUP_A1_2016'])
+    expect(models[0]).toEqual({ dir: 'cnig_PLU_2017', name: 'cnig_PLU 2017' })
   })
 
   it('--title : titre affiché à la place du dossier', async () => {

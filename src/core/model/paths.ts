@@ -24,5 +24,5 @@ export function tableModelRef(tableModel: string | undefined, name: string): str
   return tableModel ?? `./types/${name}.json`
 }
 
-/** Nom d'une liste de codes d'après son fichier (feature 012, R5) : nom du CSV sans « .csv ». */
+/** Nom d'une liste de codes d'après son fichier : nom du CSV sans « .csv ». */
 export const listNameOf = (data: string) => (data.split('/').pop() ?? '').replace(/\.csv$/i, '')

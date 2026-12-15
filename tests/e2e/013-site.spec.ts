@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-// Feature 013, US1 et US2 : site produit par `vce site`, servi statiquement sous un sous-chemin
+// Site produit par `vce site`, servi statiquement sous un sous-chemin
 // (comme https://ignf.github.io/<dépôt>/), en lecture seule.
 const ROOT = join(import.meta.dirname, '../..')
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.txt': 'text/plain' }

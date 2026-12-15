@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import type { Problem } from '@core/validation/problems'
 import { useProject } from '../stores/project'
 
-// Corrections proposées pour un problème (feature 004) : un bouton « Corriger » et ses options.
+// Corrections proposées pour un problème : un bouton « Corriger » et ses options.
 const props = defineProps<{ problem: Problem }>()
 const store = useProject()
 const fixes = computed(() => store.fixes(props.problem))

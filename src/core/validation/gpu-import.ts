@@ -1,4 +1,4 @@
-// Règles de l'import GpU (feature 010, plan R4), appliquées à une configuration GpU
+// Règles de l'import GpU, appliquées à une configuration GpU
 // (variables.json présent) : celles de JsonConfigReader, qui charge la configuration en base.
 import { tableModelRef, resolvePath } from '../model/paths'
 import { pointer } from '../pointer'

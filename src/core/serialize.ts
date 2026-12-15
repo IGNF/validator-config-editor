@@ -1,4 +1,4 @@
-// Sérialisation fidèle au style de chaque fichier (plan 002, R4 ; contrat source-et-ecriture).
+// Sérialisation fidèle au style de chaque fichier.
 
 export interface JsonStyle {
   indent: string

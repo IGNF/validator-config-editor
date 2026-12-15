@@ -24,7 +24,7 @@ function emptyModel(name: string): LoadedModel {
 
 /**
  * Charge tous les modèles d'une configuration : un modèle par dossier de premier niveau.
- * À la racine, seul `variables.json` est lu (dictionnaire des variables, feature 010).
+ * À la racine, seul `variables.json` est lu (dictionnaire des variables).
  */
 export async function loadProject(fs: ConfigFs): Promise<LoadResult> {
   const all = await fs.listFiles()

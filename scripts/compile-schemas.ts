@@ -1,5 +1,5 @@
 // Compile les JSON Schema en validateurs autonomes (Ajv standalone) : aucune compilation à
-// l'exécution, donc pas de dépendance à Ajv dans le paquet ni de 'unsafe-eval' (plan R3).
+// l'exécution, donc pas de dépendance à Ajv dans le paquet ni de 'unsafe-eval'.
 import { readFileSync, writeFileSync } from 'node:fs'
 import Ajv from 'ajv'
 import standaloneCode from 'ajv/dist/standalone/index.js'
